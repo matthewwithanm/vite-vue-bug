@@ -1,4 +1,4 @@
-const LOCALE_PARAM_PATTERN = /(?:^|&)locale=(\w{2})(?:&|$)/
+const LOCALE_PATH_PATTERN = /^(.*):(\w{2})\.([a-zA-Z0-9]+)$/
 
 export type ParsedLocaleId = {
 	path: string
@@ -6,19 +6,25 @@ export type ParsedLocaleId = {
 }
 
 export function parseId(id: string): ParsedLocaleId | null {
-	const [path, query = ''] = id.split('?', 2)
-	if (!path.endsWith('.vue')) return null
+	const match = id.match(LOCALE_PATH_PATTERN)
+	if (!match) return null
 
-	const markerMatch = query.match(LOCALE_PARAM_PATTERN)
-	if (!markerMatch) return null
+	const basePath = match[1]
+	const locale = match[2]
+	const ext = match[3]
+	const path = `${basePath}.${ext}`
 
 	return {
 		path,
-		locale: markerMatch[1],
+		locale,
 	}
 }
 
 export function formatId({ path, locale }: ParsedLocaleId): string | null {
-	if (!path.endsWith('.vue') || !/^\w{2}$/.test(locale)) return null
-	return `${path}?locale=${locale}`
+	const match = path.match(/^(.*)\.([a-zA-Z0-9]+)$/)
+	if (!match || !/^\w{2}$/.test(locale)) return null
+
+	const basePath = match[1]
+	const ext = match[2]
+	return `${basePath}:${locale}.${ext}`
 }

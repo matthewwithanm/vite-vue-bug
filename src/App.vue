@@ -1,8 +1,8 @@
 <script setup lang="ts">
 // @ts-ignore
-import HelloWorld from './components/HelloWorld.vue?locale=en'
+import HelloWorld from './components/HelloWorld:en.vue'
 // @ts-ignore
-import HelloWorld2 from './components/HelloWorld.vue?locale=es'
+import HelloWorld2 from './components/HelloWorld:es.vue'
 </script>
 
 <template>
